@@ -197,10 +197,21 @@ h3 {
     grid-row: auto;
   }
 }
-/* One section at a time */
+/* All sections on one page with smooth scroll */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;   /* stops the header covering titles */
+}
+
 body {
   display: flex;
   flex-direction: column;
+}
+
+.headersection {
+  position: sticky;           /* menu stays visible while scrolling */
+  top: 0;
+  z-index: 10;
 }
 
 .aboutsection,
@@ -208,39 +219,36 @@ body {
 .education {
   margin: 0 8%;
 }
-
-.education,
 .footersection {
-  display: none;
+  margin-top: auto;           /* footer stays at the bottom */
+}
+.highlights {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  list-style: none;
 }
 
-.education:target,
-.footersection:target {
+.highlights li {
+  padding: 10px 14px;
+  background: #eef2ff;
+  border-left: 4px solid #4f46e5;
+  border-radius: 8px;
+}
+
+.highlights strong {
   display: block;
+  color: #4f46e5;
 }
 
-body:has(#education:target, #contact:target) .aboutsection,
-body:has(#education:target, #contact:target) .skills {
-  display: none;
+.img {
+  grid-row: 1 / span 3;
 }
 
-#home,
-#education,
-#contact {
-  scroll-margin-top: 100vh;  /* keeps the header visible on click */
-}
-/* Degree */
-.education h3 {
-  font-size: 1.1rem;
-  color: #1f2937;
-  margin-top: 16px;
-}
-
-/* Institute */
-.education strong {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 400;
-  font-style: italic;
-  color: #0d9488;
+@media (max-width: 700px) {
+  .img {
+    grid-row: auto;
+  }
 }
