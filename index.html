@@ -30,7 +30,7 @@
                 <a href="#skills" class="btn">My Skills</a>
             </div>
             <figure>
-                <img class="avatar" src="images.jpg" alt="profile photo">
+                <img class="avatar" src="ali-hassan.jpeg" alt="Ali Hassan profile photo">
             </figure>
         </section>
 
@@ -67,16 +67,19 @@
             <div class="contact-grid">
                 <div class="details">
                     <h3>Email</h3>
-                    <p>alihassan.abbasi0302@gmail.com</p>
+                    <a href="mailto:alihassan.abbasi0302@gmail.com" target="_blank">alihassan.abbasi0302@gmail.com</a>
                     <h3>GitHub</h3>
-                    <p>github.com/ali-hassan-january2004</p>
+                    <a href="https://github.com/ali-hassan-january2004" target="_blank">github.com/ali-hassan-january2004</a>
                     <h3>Location</h3>
                     <p>Lahore, Pakistan</p>
                 </div>
                 <form>
-                    <input type="text" placeholder="Your name" aria-label="Your name" required>
-                    <input type="email" placeholder="Your email" aria-label="Your email" required>
-                    <textarea placeholder="Your message" aria-label="Your message" required></textarea>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
                     <button type="submit" class="btn primary">Send Message</button>
                 </form>
             </div>
